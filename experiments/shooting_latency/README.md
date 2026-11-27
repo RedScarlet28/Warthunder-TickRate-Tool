@@ -8,7 +8,7 @@ Each press lands at a random moment, so the "wait for the next tick" part of tha
 
 The shooter PC also records its *own* gunshot sound. `press → own shot` tests Anton's official **48 Hz ballistic fire grid** directly (Exp. J1 in the main plan).
 
-**Results (13 and 16 Nov 2026):** ground shots wait for a **24 Hz** tick, independent of FPS; air runs at ≈ 48 Hz with no visible fire wait; "10 Hz" is ruled out. See [`analysis/20261113_findings/FINDINGS.md`](analysis/20261113_findings/FINDINGS.md).
+**Results (13, 16 and 18 Nov 2026):** in tanks the shooter's client fires on a **24 Hz** tick, independent of FPS; a plane shows no fire wait (in air and in ground battles); the server→client packet grid is ≈ 24.3 Hz with a tank and ≈ 48.5–49 Hz with a plane. The server's own tick is not measured (only bounded at ≥ ~17 Hz). See [`analysis/20261113_findings/FINDINGS.md`](analysis/20261113_findings/FINDINGS.md), [`analysis/20261118_plane_vs_ostwind/FINDINGS.md`](analysis/20261118_plane_vs_ostwind/FINDINGS.md) and the 27 Nov re-analysis in [`analysis/20261127_audit/`](analysis/20261127_audit/).
 
 Why sound and not video: audio is sampled 48,000 times a second. In validation, onsets were timed with about **0.3 ms** scatter, versus one frame every 7–8 ms in video. No OBS, no flash overlay, no frame-rate artifacts. (The video path in `analyze_shooting.py` still works as a backup.)
 

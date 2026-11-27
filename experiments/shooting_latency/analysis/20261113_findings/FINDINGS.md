@@ -1,26 +1,57 @@
-# War Thunder shooting-latency findings (13 and 16 Nov 2026)
+# War Thunder shooting-latency findings (13, 16 and 18 Nov 2026; re-checked 27 Nov)
 
 ## Summary of all runs (read this first)
-| What | Ground (tanks, MG) | Air (jets, guns) | How sure |
-|---|---|---|---|
-| Your shot waits for a game tick | **24 Hz (41.67 ms)**, same at 60 and 120 FPS | **no wait visible** (residual 3.3 ms) | Very strong (ground: 3 sessions, both PCs, 60 and 120 FPS); air: 1 run |
-| Server → client packets | **≈ 24.3 Hz** (2 servers) | **≈ 49 Hz** grid (1 server) | Very strong / strong |
-| Client → server packets | 24 Hz + 48 Hz harmonic, 45–49 pps | **48.0 Hz**, 59 pps | Very strong |
-| Press → own gunshot sound | ≈ 150 ms (148 at 120 FPS, 153 at 60 FPS) | 148 ms | Very strong |
-| Press → heard on the other PC | 305–332 ms (median of runs ≈ 315) | 318 ms | Very strong |
-| Extra delay for the other player (remote − own) | ≈ 150–180 ms | ≈ 170 ms | Very strong |
-| …of which ping (60–70 ms) vs buffering (≈ 2 ticks) | ≈ 65 + ≈ 90–110 ms | not split | Medium (inferred) |
-| Taps the other player hears (of taps the shooter heard) | ≈ 94 % | ≈ 78 % (50 % for taps under 50 ms) | Strong (air: 1 run) |
-| "10 Hz server" | ruled out on the shot path | ruled out | Strong |
-| Game sound engine | mixes in 1024-sample blocks (21.33 ms); artifact, not netcode | same | Very strong |
+| What | Ground (tanks, MG) | Air (jets, guns) | Plane in a ground battle (18 Nov) | How sure |
+|---|---|---|---|---|
+| Your shot waits for a **client** game tick | **24 Hz (41.67 ms)**, same at 60 and 120 FPS | **no wait visible** for 170 of 249 shots (residual 3.3 ms); 79 shots start at ≈ 220 ms, see the 27 Nov section | **no 24 or 48 Hz wait** (residual 4.1 ms, n = 69) | Very strong (ground: 3 runs on one day; your PC in runs 1–3, Salty's in run 3; 60 and 120 FPS); air: 1 run |
+| Server → client packet grid | **≈ 24.3 Hz** (2 servers), ≈ 31 packets/s | **≈ 49 Hz** grid (1 server), ≈ 31 packets/s | **≈ 48.5 Hz** grid, 38 packets/s | Very strong / strong (your PC only) |
+| Client → server packets | 24 Hz + 48 Hz harmonic, 45–49 pps | **48.0 Hz**, 59 pps | **48.0 Hz**, 73 pps | Very strong |
+| Press → own gunshot sound | ≈ 150 ms (148 at 120 FPS, 153 at 60 FPS) | 148 ms (early 170 shots; all 249: 154) | 136 ms | Very strong |
+| Press → heard on the other PC | 305–332 ms (**median of runs ≈ 327**) | 318 ms | ≈ 256 ms (plane → Ostwind, n = 19–29) | Very strong / weak (18 Nov) |
+| Extra delay for the other player (remote − own) | **≈ 178 ms** (152–184 by run; 95 % CIs in `20261127_audit/ground_delays.json`) | ≈ 170 ms | ≈ 120 ms (plane → Ostwind), ≈ 137 ms (Ostwind → plane, n = 68) | Very strong / medium (18 Nov) |
+| …of which ping (60–70 ms) vs buffering (≈ 2–2.5 ticks) | ≈ 65 + ≈ 90–120 ms | not split | not split | Medium (inferred; ping only remembered, for run 3) |
+| Taps the other player hears (of taps the shooter heard) | ≈ 94 % | ≈ 78 % (50 % for taps under 50 ms, n = 42) | not measured (too noisy) | Strong (air: 1 run; none of the missing taps is in a recording gap) |
+| "10 Hz" | no 10 Hz client tick or packet grid. A 10 Hz *server* tick is excluded only if a server tick wait reaches the remote delay (spread bound ≥ ~17 Hz) | same | same | Strong for the client and packets; open for the server simulation |
+| Game sound engine | mixes in 1024-sample blocks (21.33 ms); artifact, not netcode | same | same | Very strong |
 
-Anton Yudintsev wrote in 2017 that bullets are stepped at **48 Hz** (`research/raw/anton_reddit_2017.md`). The air packet rate matches that. Ground vehicles in 2026 run their shots on a **24 Hz** step instead. Nothing here measures hit registration directly: the hit-marker test is still open.
+Anton Yudintsev wrote in 2017 that bullets are stepped at **48 Hz** (`research/raw/anton_reddit_2017.md`). That is the ballistic step (R7), which these tests do not measure (Exp. J2). What we measured is the **shooter's client fire tick** (24 Hz in tanks, none visible in planes) and the **packet grids** (≈ 24.3 Hz with a tank, ≈ 48.5–49 Hz with a plane, whatever the battle type). The downstream grid (24.3 Hz) runs ≈ 1.3 % faster than the client's 24.000 Hz tick, far more than the 20 ppm between the PC clocks, so the server's send clock is not the client's tick. Nothing here measures hit registration directly: that is Exp. M (ships at 3 km) in PLAN.md.
+
+### 27 Nov re-analysis (gap audit)
+Scripts and outputs: `analysis/20261127_audit/` (`stats.py` → `ground_delays.json`, `air_late_cluster.py` → `air_late_cluster.json`, `quality.py` → `quality.json`).
+
+**Ground delays with 95 % bootstrap CIs** (own shot rebuilt from the raw press logs; matches the saved medians):
+
+| Run | Own shot (ms) | Heard on the other PC (ms) | Remote − own (ms) |
+|---|---|---|---|
+| 1 (120 FPS), Salty → your PC | 149.0 [147.1, 150.9], n = 405 | 328.8 [326.1, 331.6], n = 467 | 179.8 [176.3, 183.2] |
+| 2 (120 FPS), Salty → your PC | 148.1 [145.1, 151.1], n = 166 | 332.3 [328.8, 336.9], n = 200 | 184.2 [179.5, 189.8] |
+| 3 (60 FPS), you → Salty's PC | 153.0 [150.3, 155.7], n = 244 | 305.3 [301.6, 310.1], n = 284 | 152.3 [147.7, 157.8] |
+| 3 (60 FPS), Salty → your PC | 150.7 [148.1, 153.6], n = 133 | 326.0 [318.6, 332.3], n = 165 | 175.3 [167.6, 181.4] |
+
+- **Median of the run medians:** 327 ms heard remotely and 178 ms remote − own. An earlier version of this file said "≈ 315"; that was wrong.
+- **Baseline:** runs 1–2 use your own shot as the "own" baseline, because Salty's own shot was only recorded in run 3.
+- **Direction:** in run 3 the two directions differ by ≈ 23 ms, with you → Salty quicker. One run can't say why.
+- **p95** of the remote delay is 359–376 ms; see `ground_delays.json` for p99.
+
+**Air own shot: 79 "late" shots.**
+- **Split:** Salty heard 249 of his own shots. 170 start at 130–170 ms; that is the 148 ms / 3.3 ms result. The other 79 start at 190–250 ms, median 221 ms.
+- **About half of the late ones (54 %) are missed quieter first rounds.** They have sound at 130–175 ms that the detector missed: median +7 dB over the pre-press noise, against +20 dB for the early shots.
+- **The other half have nothing there** and really start ≈ 70 ms later. Hold times are the same (63 vs 66 ms). This is unexplained.
+- **Consequence:** the "no tick wait" result holds for the early 170 shots only. Over all 249 the median is 154 ms (IQR 65).
+
+**Recording quality** (`quality.json`):
+- **Clock pairing:** RTT p5 0.27–0.34 ms in every run.
+- **Clock drift:** 13–20 ppm, except on 18 Nov (−131 ppm). That day the offset slewed by 120 ms over 15 min. load_clock follows it, with steps between 5 s windows of at most 2 ms.
+- **Audio gaps:** your PC's audio had 0–31 gaps per run (≤ 1.6 s in total); Salty's HyperX had 203–297 (10–20 s).
+- **No missing tap is in a recording gap:** that holds for all 55 air taps missing on your PC and the 19 Salty didn't hear himself, so the tap loss is not a recording artefact.
+
+**Wording:** in this file, "tick" means the shooter's **client** fire/input tick unless it says server. The bottom-line tables further down were written before the 27 Nov check; where they differ, this section wins.
 
 ---
 
 ## Session 2026-11-13 (runs 1–3, ground)
 
-**Data:** `data/20261113/DESKTOP-42SCBR7/` (your PC: audio, inputs, clock, pcap) and Salty's `data/20261113/SALTY/` (inputs only, see problems).
+**Data:** `data/20261113/DESKTOP-42SCBR7/` (your PC: audio, inputs, clock, pcap). Salty's press logs for runs 1–2 are **not in the repo or on this PC**; those runs rest on the derived `presses.csv` files.
 
 **Runs:**
 - **Salty shoots** (09:05–09:10): 510 taps, 467 matched to a gunshot in your PC's audio.
@@ -73,7 +104,7 @@ The ≈112 ms constant (input → game → sound out) is large and worth noting.
 | Client → server packets | 24 Hz + 48 Hz harmonic | Very strong |
 | Server → client packets | **≈24.3 Hz (41.1 ms)** | Very strong |
 | Game sound mixing | 1024 samples = 21.33 ms | Very strong (an artifact, not netcode) |
-| Server tick ≥ ~17 Hz on the shot path; 10 Hz ruled out | | Strong (spread bound) |
+| Server tick ≥ ~17 Hz on the shot path, *if* a server tick wait reaches the remote delay | | Medium (spread bound; the remote residual locks to nothing, so the assumption is untested) |
 | 48 Hz anything in the shot timing | not seen | |
 
 The "10 tick" claim does not hold for shot delivery. The **game's own 24 Hz step plus its 21 ms sound block plus a ~112 ms local pipeline** are what makes shots feel delayed and inconsistent, before the network adds anything.

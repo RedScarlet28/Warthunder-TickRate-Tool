@@ -1,5 +1,5 @@
 """18 Nov 2026, ground RB custom battle: you in a plane (2 MGs), Salty in an Ostwind.
-Only your PC was recorded. This looks at your own shots (press -> gunshot on your PC)."""
+This looks at your own shots (press -> gunshot on your PC)."""
 import sys, json, csv, os
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -7,6 +7,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 D = os.path.join(ROOT, 'data', '20261118', 'DESKTOP-42SCBR7')
 
 ins = [json.loads(l) for l in open(os.path.join(D, 'inputs_desktop-42scbr7_20261118_180447.jsonl'))][1:]
+ins = [x for x in ins if x.get('btn') == 'mouse_left']      # fire button only (the log also has 4 right clicks)
 dn = np.array([x['t_wall_ns'] / 1e9 for x in ins if x['down']])
 up = np.array([x['t_wall_ns'] / 1e9 for x in ins if not x['down']])
 up = np.array([up[up > d][0] if (up > d).any() else np.nan for d in dn])
@@ -72,3 +73,19 @@ print('best wait frequencies (residual IQR ms, f):', [(round(a, 1), round(b, 2))
 iqr24 = [a for a, b in best if abs(b - 24) < 0.005]; iqr48 = [a for a, b in best if abs(b - 48) < 0.005]
 print(f'residual IQR at 24 Hz {iqr24[0]:.1f}, at 48 Hz {iqr48[0]:.1f}, raw {np.subtract(*np.percentile(d1,[75,25])):.1f}')
 np.save(os.path.join(HERE, 'own.npy'), np.c_[dn[ok], hold[ok], d1])
+
+# remove the game's 1024-sample sound block (fit at the card's real rate), then test for an extra 24 / 48 Hz wait
+iqr = lambda x: float(np.subtract(*np.percentile(x, [75, 25])))
+def wait(t, f, ph): return (1 - ((t * f + ph) % 1)) / f * 1000
+e = d1 < 185; tt = (dn[ok] - dn[ok][0])[e]; y = d1[e]
+blk = min(((iqr(y - wait(tt, f, p)), f, p) for f in np.arange(46.84, 46.90, 0.0005) for p in np.linspace(0, 1, 100, endpoint=False)))
+r = y - wait(tt, blk[1], blk[2])
+print(f'\nsound block fit {blk[1]:.4f} Hz: residual IQR {blk[0]:.2f} ms (n={len(y)})')
+for f in (24, 48):
+    print(f'  with an extra {f} Hz wait removed as well: {min(iqr(r - wait(tt, f, p)) for p in np.linspace(0, 1, 100, endpoint=False)):.2f} ms')
+rng = np.random.default_rng(0)
+null = [min(iqr(yy - wait(tt, f, p)) for f in np.arange(46.84, 46.90, 0.002) for p in np.linspace(0, 1, 40, endpoint=False))
+        for yy in (rng.permutation(y) for _ in range(30))]
+print(f'  shuffled-delay null for the block fit: p5 {np.percentile(null, 5):.1f}, p50 {np.median(null):.1f} ms')
+for P in (41.67, 20.83):
+    print(f'  a uniform {P} ms wait alone has IQR {iqr(rng.uniform(0, P, 100000)):.1f} ms')

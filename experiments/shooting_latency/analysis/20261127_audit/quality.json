@@ -1,0 +1,113 @@
+{
+ "clocks": {
+  "20261113\\DESKTOP-42SCBR7\\clock_desktop-42scbr7_vs_192-168-1-225_20261113_085750.jsonl": {
+   "minutes": 17.3,
+   "offset_ms_median": -886.5,
+   "offset_ms_range": 20.6,
+   "drift_ppm": -20.0,
+   "max_step_ms_between_5s_windows": 0.15,
+   "rtt_ms_p5": 0.31,
+   "rtt_ms_p50": 0.42
+  },
+  "20261113\\DESKTOP-42SCBR7\\clock_desktop-42scbr7_vs_192-168-1-225_20261113_094825.jsonl": {
+   "minutes": 6.8,
+   "offset_ms_median": -939.8,
+   "offset_ms_range": 7.7,
+   "drift_ppm": -19.2,
+   "max_step_ms_between_5s_windows": 0.15,
+   "rtt_ms_p5": 0.34,
+   "rtt_ms_p50": 0.46
+  },
+  "20261113_run3\\DESKTOP-42SCBR7\\clock_desktop-42scbr7_vs_192-168-1-225_20261113_101418.jsonl": {
+   "minutes": 16.8,
+   "offset_ms_median": -975.3,
+   "offset_ms_range": 18.9,
+   "drift_ppm": -18.9,
+   "max_step_ms_between_5s_windows": 0.14,
+   "rtt_ms_p5": 0.29,
+   "rtt_ms_p50": 0.36
+  },
+  "20261116\\DESKTOP-42SCBR7\\clock_desktop-42scbr7_vs_192-168-1-225_20261116_145309.jsonl": {
+   "minutes": 11.0,
+   "offset_ms_median": 440.7,
+   "offset_ms_range": 8.4,
+   "drift_ppm": -12.8,
+   "max_step_ms_between_5s_windows": 0.1,
+   "rtt_ms_p5": 0.28,
+   "rtt_ms_p50": 0.32
+  },
+  "20261116_air\\DESKTOP-42SCBR7\\clock_desktop-42scbr7_vs_192-168-1-225_20261116_145309.jsonl": {
+   "minutes": 11.0,
+   "offset_ms_median": 440.7,
+   "offset_ms_range": 8.4,
+   "drift_ppm": -12.8,
+   "max_step_ms_between_5s_windows": 0.1,
+   "rtt_ms_p5": 0.28,
+   "rtt_ms_p50": 0.32
+  },
+  "20261118\\DESKTOP-42SCBR7\\clock_desktop-42scbr7_vs_192-168-1-225_20261118_180447.jsonl": {
+   "minutes": 15.4,
+   "offset_ms_median": -850.5,
+   "offset_ms_range": 120.0,
+   "drift_ppm": -130.9,
+   "max_step_ms_between_5s_windows": 2.01,
+   "rtt_ms_p5": 0.27,
+   "rtt_ms_p50": 0.34
+  }
+ },
+ "audio": {
+  "20261113\\DESKTOP-42SCBR7\\audio_desktop-42scbr7_20261113_085750.timing.jsonl": {
+   "gaps": 0,
+   "missing_s": 0.0,
+   "minutes": 17.7
+  },
+  "20261113\\DESKTOP-42SCBR7\\audio_desktop-42scbr7_20261113_094824.timing.jsonl": {
+   "gaps": 0,
+   "missing_s": 0.0,
+   "minutes": 6.8
+  },
+  "20261113_run3\\DESKTOP-42SCBR7\\audio_desktop-42scbr7_20261113_101419.timing.jsonl": {
+   "gaps": 31,
+   "missing_s": 1.62,
+   "minutes": 17.1
+  },
+  "20261113_run3\\SALTY\\audio_Salty_20261113_101428.timing.jsonl": {
+   "gaps": 297,
+   "missing_s": 20.5,
+   "minutes": 16.7
+  },
+  "20261116\\DESKTOP-42SCBR7\\audio_desktop-42scbr7_20261116_145309.timing.jsonl": {
+   "gaps": 9,
+   "missing_s": 0.62,
+   "minutes": 11.0
+  },
+  "20261116_air\\DESKTOP-42SCBR7\\audio_desktop-42scbr7_20261116_145309.timing.jsonl": {
+   "gaps": 9,
+   "missing_s": 0.62,
+   "minutes": 11.0
+  },
+  "20261116_air\\SALTY\\audio_Salty_20261116_145305.timing.jsonl": {
+   "gaps": 203,
+   "missing_s": 10.34,
+   "minutes": 10.8
+  },
+  "20261118\\DESKTOP-42SCBR7\\audio_desktop-42scbr7_20261118_180447.timing.jsonl": {
+   "gaps": 1,
+   "missing_s": 0.06,
+   "minutes": 15.5
+  },
+  "20261118\\SALTY\\audio_Salty_20261118_180452.timing.jsonl": {
+   "gaps": 232,
+   "missing_s": 13.5,
+   "minutes": 15.4
+  }
+ },
+ "air_missing_taps": {
+  "heard_by_shooter_not_by_you": 55,
+  "of_those_inside_a_gap_of_your_recording": 0,
+  "not_heard_by_shooter": 19,
+  "of_those_inside_a_gap_of_saltys_recording": 0,
+  "heard_by_both": 194,
+  "heard_by_both_inside_your_gap": 2
+ }
+}

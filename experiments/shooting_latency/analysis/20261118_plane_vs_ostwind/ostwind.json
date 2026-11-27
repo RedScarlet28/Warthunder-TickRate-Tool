@@ -1,0 +1,59 @@
+{
+ "plane_to_ostwind": {
+  "k=3": {
+   "n_presses": 81,
+   "matched": 29,
+   "median_ms": 256.1,
+   "iqr_ms": 29.5,
+   "chance_matches_median": 13.0,
+   "chance_p95": 17.200000000000003,
+   "matched_short_holds_under50": 21,
+   "presses_short_holds_under50": 52
+  },
+  "k=4": {
+   "n_presses": 81,
+   "matched": 25,
+   "median_ms": 256.6,
+   "iqr_ms": 29.4,
+   "chance_matches_median": 8.0,
+   "chance_p95": 11.100000000000001,
+   "matched_short_holds_under50": 18,
+   "presses_short_holds_under50": 52
+  },
+  "k=6": {
+   "n_presses": 81,
+   "matched": 19,
+   "median_ms": 256.6,
+   "iqr_ms": 23.1,
+   "chance_matches_median": 5.0,
+   "chance_p95": 10.05,
+   "matched_short_holds_under50": 12,
+   "presses_short_holds_under50": 52
+  }
+ },
+ "ostwind_to_plane_engagement": {
+  "window_s": [
+   440,
+   915
+  ],
+  "salty_loud_events": 100,
+  "matched": 68,
+  "median_ms": 136.5,
+  "iqr_ms": 19.7,
+  "control_matched": 6,
+  "second_peak_340_380": 8
+ },
+ "ostwind_to_plane_quiet_control": {
+  "window_s": [
+   160,
+   420
+  ],
+  "salty_loud_events": 103,
+  "matched": 1,
+  "median_ms": 129.7,
+  "iqr_ms": NaN,
+  "control_matched": 5,
+  "second_peak_340_380": 0
+ },
+ "note": "B has no press log: \"Salty-originated loud events\" are probably Ostwind fire but may include impacts. Times are on Salty's clock; the clock offset slews by ~120 ms over the run and load_clock follows it."
+}

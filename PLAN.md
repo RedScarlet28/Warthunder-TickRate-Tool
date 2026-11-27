@@ -6,11 +6,19 @@ Read `research/01_RESEARCH_DOSSIER.md` first. It sets out what is already known,
 
 ---
 
-## Status (2026-11-16)
-Exp. L (shooting latency by sound) is done for ground (3 runs) and air (1 run). Results: `experiments/shooting_latency/analysis/20261113_findings/FINDINGS.md`.
+## Status (2026-11-27)
+Exp. L (shooting latency by sound) is done for ground (3 runs on 13 Nov), air (1 run on 16 Nov) and a plane vs an Ostwind in a ground battle (18 Nov). Results: `experiments/shooting_latency/analysis/20261113_findings/FINDINGS.md` and `analysis/20261118_plane_vs_ostwind/FINDINGS.md`. The 27 Nov gap audit is in `GAP_AUDIT_20261127.md`; its re-analysis is in `experiments/shooting_latency/analysis/20261127_audit/`.
 
 | Hypothesis | Result so far |
 |---|---|
+| H1: logical tick = 48 Hz, not 10 | **Open for the server.** What we measured is the **shooter's client fire/input tick**: 24 Hz in tanks, none visible in planes (air and ground battles). The server's own tick is only bounded (≥ about 17 Hz), and only if a server tick wait reaches the remote delay, which the data doesn't show. So "10 Hz server" is not strictly ruled out yet. Needs a server-originated event (Exp. M / B). |
+| H2: send rate = tick or a fraction | **Supported.** Downstream grid ≈ 24.3 Hz with a tank, ≈ 48.5–49 Hz with a plane (in air *and* ground battles); upstream 24/48 Hz (tank), 48 Hz (plane). The downstream grid runs about 1.3 % faster than the client's 24.000 Hz, so it is a separate clock. |
+| H3, H4, H5, H5b, H7, H8, H9 | Not tested yet (need Exp. B/C/E/F; H5b and H8 need a passive design, see Exp. G). |
+| H6: hit confirmation lag | Not tested yet. Planned as Exp. M (ships at 3 km). |
+| New: short air taps reach the other player less often | ≈ 22 % of the taps the shooter heard never played remotely; 50 % for taps under 50 ms (1 run, n = 42 for that bin). None of the missing taps falls in a recording gap. |
+| New: remote delay | Other PC hears a tank shot ≈ 327 ms after the click (median of 4 runs, 305–332); remote minus own ≈ 178 ms (152–184). Plane vs Ostwind: ≈ 120 ms (plane → Ostwind, n = 19–29) and ≈ 137 ms (Ostwind → plane, n = 68). |
+
+---|---|
 | H1: logical tick = 48 Hz, not 10 | **Partly false.** Ground shots run on **24 Hz**; air packets run at ≈ 48 Hz. 10 Hz ruled out. |
 | H2: send rate = tick or a fraction | **Supported.** Ground ≈ 24.3 Hz down; air ≈ 49 Hz down, 48 Hz up. |
 | H3, H4, H5, H5b, H7, H8, H9 | Not tested yet (need Exp. B/C/E/F). |
@@ -25,13 +33,13 @@ People argue past each other because WT has at least **seven different rates**. 
 
 | # | Rate | What it is | How we measure it | Prior |
 |---|---|---|---|---|
-| R1 | **Server simulation ("logical") rate** | How often the server steps physics | Indirect: quantization of event timings (Exp. B, E), phase-folding | was "very likely 48 Hz". **Measured: ground 24 Hz, air ≈ 48 Hz** |
-| R2 | **Server→client send rate (base)** | Packets per second the server sends you | Packet capture (Exp. A) | **Measured: ≈ 24.3 Hz ground, ≈ 49 Hz air** |
+| R1 | **Server simulation ("logical") rate** | How often the server steps physics | Indirect: quantization of a server-originated event (Exp. B, E, M), phase-folding | was "very likely 48 Hz". **Not measured.** Bound only: ≥ ~17 Hz on the shot path. (The 24 Hz we measured is the client fire tick, not R1.) |
+| R2 | **Server→client send rate (base)** | Packets per second the server sends you | Packet capture (Exp. A) | **Measured grid: ≈ 24.3 Hz with a tank, ≈ 48.5–49 Hz with a plane (also inside a ground battle).** Average ≈ 31 packets/s (tank and air), 38/s (plane in ground RB) |
 | R3 | **Per-object update rate** | How often *a specific other vehicle's* position changes on your screen. Can be lower than R2 for distant or out-of-view objects | Two-PC telemetry staircase (Exp. C) | "far objects compressed or not sent" (official) |
 | R4 | **Client→server controls rate** | How often your inputs are sent | Packet capture, upstream direction (Exp. A) | **Measured: 24 + 48 Hz ground (45–49 pps), 48 Hz air (59 pps)** |
 | R5 | **Server-replay sample rate** | Position samples in server replays | Parse replay / frame-step (Exp. I) | **10–15 Hz (official)**, likely source of the "10 tick" myth |
 | R6 | **Aim-cursor sync rate** | How often your aim point reaches the server | Replay frame-stepping | ">10/s" (official) |
-| R7 | **Ballistic timestep** | Shell integration step, shared by client and server. Shots are fired on this grid | Exp. J (tracer quantization) | **48 Hz = 20.83 ms (official, Anton 2017)**. Bullets are linearly interpolated between steps on the client |
+| R7 | **Ballistic timestep** | Shell integration step, shared by client and server. Shots are fired on this grid | Exp. J (tracer quantization) | **48 Hz = 20.83 ms (official, Anton 2017)**, not measured yet (J2 not run). This is the number Anton's "Tickrate is 48Hz" refers to. Bullets are linearly interpolated between steps on the client |
 
 And there are **four latency components**, which we also separate:
 `total delay = one-way up + server queue (wait for next tick, 0..1 tick) + server processing + one-way down + client render/frame delay`
@@ -201,7 +209,8 @@ Same session as C. Both record OBS. Run tight formation, scissors and overshoot 
 - **F3 Turret/stabilizer snapping at range:** B observes A's turret traverse at 200 / 1000 / 2000 m. Frame-step for update intervals (R3 for ground objects).
 - **F4 Shell flight:** A is stationary. B fires at 1000 / 2000 m. Compare impact time on B's screen vs damage time on A.
 
-### Exp. G: Network-condition sweep (custom battle only, optional, your own risk)
+### Exp. G: Network-condition sweep: **out of scope** (the project is passive only, EasyAntiCheat)
+Kept for reference, not to be run. Passive replacement for H5b/H8: use natural ping and jitter differences across server regions and times (Exp. H) and the jitter measured in the pcaps, regressed against Exp. E/M outcomes.
 Use **clumsy** on one PC at a time: added latency 0 / 50 / 100 / 200 ms, jitter ±0 / ±30 ms, loss 0 / 2 / 5 %. Repeat a reduced Exp. E (straight and jinking at 400 m) and Exp. C3.
 - **H5b test:** add latency to the **target only**, then the **shooter only**, with the same amounts. Anton's model predicts both raise FP-ghosts, roughly symmetrically, because the information delay = target uplink + server + shooter downlink. A strongly asymmetric result would mean the real implementation differs from the 2017 description.
 - Jitter vs mean latency at equal means (H8). Anton claims jitter is worse.
@@ -224,7 +233,15 @@ Anton (2017): bullets are stepped at 48 Hz on client and server, fired on that g
 - J1 and J2 also anchor the phase of the 48 Hz grid, which Exp. B folds against.
 
 ### Exp. L: Shooting latency by sound ★★★ (the most direct tick-rate test)
-Self-contained in [`experiments/shooting_latency/`](experiments/shooting_latency/README.md). The shooter taps fire at random moments, and the observer PC records its game sound. Both PCs are clock-paired to Salty's PC (reference). The spread of `press → gunshot heard` over 300+ taps gives the tick period, and phase folding confirms it. The shooter's own gunshot sound tests the official 48 Hz fire grid. Validated on simulated data: it recovered 48 Hz / 10 Hz exactly, with about 0.3 ms onset precision. **Done:** ground 24 Hz (runs 1–3), air run on 16 Nov.
+Self-contained in [`experiments/shooting_latency/`](experiments/shooting_latency/README.md). The shooter taps fire at random moments, and the observer PC records its game sound. Both PCs are clock-paired to Salty's PC (reference). The spread of `press → gunshot heard` over 300+ taps gives the tick period, and phase folding confirms it. The shooter's own gunshot sound tests the official 48 Hz fire grid. Validated on simulated data: it recovered 48 Hz / 10 Hz exactly, with about 0.3 ms onset precision. **Done:** ground 24 Hz client fire tick (runs 1–3, 13 Nov), air run (16 Nov), plane vs Ostwind in ground RB (18 Nov). Open: tank main gun, Ostwind own shot (fire key not logged), naval.
+
+### Exp. M: Hit timing with ships at 3 km ★★★ (when does a hit count, who decides)
+Idea (27 Nov): two ships parked about 3 km apart in a private naval custom battle. Salty fires, you are the target. The shell flies for several seconds, so the shot, the impact and the damage are seconds apart and can't be confused, and every shell gives an impact event (a hit or a splash), not just the hits.
+- **Setup:** both ships stationary (engines stopped, fixed range, so the flight time is constant). Sound travel delay **off** on both PCs, so impacts play when the game shows them. Both PCs run the Exp. L recorders (audio, press log with Salty's real fire key `-Keys <key>`, clock pairing) **and** a packet capture (start Salty's with `-Interface <n>` and check `[OK] tshark`). OBS at a fixed 120 fps on both PCs with `sync_flash.html` at the start and end. Write down ping, client version and server region.
+- **Firing:** single salvos (or one gun) at random intervals above the reload time; ≥ 150 shells. Then swap roles for ≥ 100 more.
+- **Per shell, on both clocks:** Salty's press → his own gun sound (naval client fire tick, phase-folded like Exp. L) → his view of the impact (splash/hit on his video, plus his hit indicator) → the impact sound on your PC → your damage indication (module/crew damage sound or HUD, from audio and video).
+- **What it answers:** (1) naval fire tick and packet rates (part 2 question 1). (2) `your impact − Salty's impact` for the same shell: about 0 means the target's client replays the shell from its fire timestamp; about the remote delay (≈ 175 ms) means it replays it late. (3) `your damage − your impact` and `Salty's hit indicator − Salty's impact`: if damage waits for the server, these show RTT/2 or RTT plus a server tick wait, and folding them against the packet phase gives a direct **server tick (R1)** measurement, which the shot-sound tests can't give.
+- **Checks:** the range must stay inside the map and inside gun range; keep reload-limited gaps random; at 3 km the shooter's own impact may be too quiet on his side, so time it from his video (splash ROI with `tools/video_event_timer.py`).
 
 ### Exp. K: Recon of the game files (offline, no game running)
 - Look in your WT install and the public **War-Thunder-Datamine** (`github.com/gszabi99/War-Thunder-Datamine`) for network/physics settings blocks (`tickrate`, `physFps`, `netUpdate`, `sendRate`, `interp`, `extrap`) in `config.blk` and the unpacked `*.vromfs` blk files. Only read text config. Do not modify anything.

@@ -1,0 +1,1 @@
+{"ep": "_meta", "host": "desktop-42scbr7", "keys": ["autofire"], "source": "auto_fire.py", "sent": "k", "gap_s": [1.0, 2.0], "hold_ms": 50, "clock": "t_wall_ns = GetSystemTimePreciseAsFileTime; t_mono_ns = QPC; taken right before SendInput"}

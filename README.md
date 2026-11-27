@@ -7,7 +7,7 @@ Measuring War Thunder's real server timing, update rates and hit-registration be
 
 ## Start here
 1. **[research/01_RESEARCH_DOSSIER.md](research/01_RESEARCH_DOSSIER.md)**: everything Gaijin has officially said, community claims, and what Gaijin's open-source Dagor Engine code shows (tick-rate constants, lag compensation, interpolation).
-2. **[PLAN.md](PLAN.md)**: the full experiment plan: the 7 different "rates", hypotheses H1–H9, experiments A–K, statistics, timeline, deliverables.
+2. **[PLAN.md](PLAN.md)**: the full experiment plan: the 7 different "rates", hypotheses H1–H9, experiments A–M (L = shooting latency by sound, M = ship hit timing), statistics, timeline, deliverables.
 
 ## Layout
 ```

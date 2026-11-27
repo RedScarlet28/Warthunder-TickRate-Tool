@@ -1,0 +1,23 @@
+{"ep": "_meta", "host": "desktop-42scbr7", "keys": [], "clock": "t_wall_ns = GetSystemTimePreciseAsFileTime; t_mono_ns = QPC"}
+{"t_wall_ns": 1794837190107087600, "t_mono_ns": 80148115264400, "btn": "mouse_left", "down": true, "injected": false}
+{"t_wall_ns": 1794837190582385800, "t_mono_ns": 80148590557600, "btn": "mouse_left", "down": false, "injected": false}
+{"t_wall_ns": 1794837194766217700, "t_mono_ns": 80152774346600, "btn": "mouse_left", "down": true, "injected": false}
+{"t_wall_ns": 1794837194826218600, "t_mono_ns": 80152834347300, "btn": "mouse_left", "down": false, "injected": false}
+{"t_wall_ns": 1794837195420393400, "t_mono_ns": 80153428515600, "btn": "mouse_left", "down": true, "injected": false}
+{"t_wall_ns": 1794837195497274900, "t_mono_ns": 80153505397300, "btn": "mouse_left", "down": false, "injected": false}
+{"t_wall_ns": 1794837196173249300, "t_mono_ns": 80154181363500, "btn": "mouse_left", "down": true, "injected": false}
+{"t_wall_ns": 1794837196269283700, "t_mono_ns": 80154277397800, "btn": "mouse_left", "down": false, "injected": false}
+{"t_wall_ns": 1794837198139312600, "t_mono_ns": 80156147408100, "btn": "mouse_left", "down": true, "injected": false}
+{"t_wall_ns": 1794837198210313500, "t_mono_ns": 80156218408400, "btn": "mouse_left", "down": false, "injected": false}
+{"t_wall_ns": 1794837198263283600, "t_mono_ns": 80156271377800, "btn": "mouse_left", "down": true, "injected": false}
+{"t_wall_ns": 1794837198331324900, "t_mono_ns": 80156339418800, "btn": "mouse_left", "down": false, "injected": false}
+{"t_wall_ns": 1794837199185245300, "t_mono_ns": 80157193329700, "btn": "mouse_left", "down": true, "injected": false}
+{"t_wall_ns": 1794837199548371900, "t_mono_ns": 80157556453000, "btn": "mouse_left", "down": false, "injected": false}
+{"t_wall_ns": 1794837200442337400, "t_mono_ns": 80158450409700, "btn": "mouse_left", "down": true, "injected": false}
+{"t_wall_ns": 1794837200498381800, "t_mono_ns": 80158506453500, "btn": "mouse_left", "down": false, "injected": false}
+{"t_wall_ns": 1794837205345447600, "t_mono_ns": 80163353470500, "btn": "mouse_left", "down": true, "injected": false}
+{"t_wall_ns": 1794837205376411700, "t_mono_ns": 80163384433500, "btn": "mouse_left", "down": false, "injected": false}
+{"t_wall_ns": 1794837845805848400, "t_mono_ns": 80803807469000, "btn": "mouse_left", "down": true, "injected": false}
+{"t_wall_ns": 1794837845860876300, "t_mono_ns": 80803862494500, "btn": "mouse_left", "down": false, "injected": false}
+{"t_wall_ns": 1794837845927832500, "t_mono_ns": 80803929449400, "btn": "mouse_left", "down": true, "injected": false}
+{"t_wall_ns": 1794837845986855000, "t_mono_ns": 80803988471700, "btn": "mouse_left", "down": false, "injected": false}

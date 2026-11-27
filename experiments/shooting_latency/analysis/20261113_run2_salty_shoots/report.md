@@ -1,5 +1,8 @@
 # Shooting latency report
 
+> **Superseded (27 Nov 2026).** This is the raw analyzer output. Its "VERDICT: tick period" line comes from a K = 2 mixture fit marked FIT-ONLY and is **not** a tick estimate. The measured results are in `../20261113_findings/FINDINGS.md` (tank client fire tick 24.000 Hz; remote delays and CIs in `../20261127_audit/`).
+
+
 - Presses: 218 total, 217 isolated, 200 matched on the observer video
 - Observer timing source: {'mode': 'audio', 'onsets': 960, 'mixer_block_ms': 10.6667}
 - Clock (shooter vs Salty): is reference; (observer vs Salty): {'windows': 82, 'offset_ms_median': -939.8133, 'offset_ms_range': 7.7275, 'rtt_ms_p5': 0.3388}

@@ -1,8 +1,9 @@
 # ---------------------------------------------------------------------------
 # Large media and raw capture data.
 # These are deliberately kept out of git: GitHub blocks files over 100 MB,
-# and the video folder alone is ~39 GB. Raw recordings are published as
-# GitHub Release assets instead.
+# and the video folder alone is ~39 GB. Raw audio recordings and their
+# .timing.jsonl files are meant to be published as GitHub Release assets
+# (not done yet as of 27 Nov 2026; see experiments/shooting_latency/data/README.md).
 # ---------------------------------------------------------------------------
 video/
 
@@ -12,6 +13,10 @@ video/
 
 # Raw telemetry / marker logs (one is 113 MB)
 *.jsonl
+# ...except the small press and clock-pairing logs of the shooting-latency runs (2.8 MB in total):
+# every published delay number needs them to be reproduced.
+!experiments/shooting_latency/data/**/inputs_*.jsonl
+!experiments/shooting_latency/data/**/clock_*.jsonl
 
 # Video containers (any that escape video/)
 *.mp4

@@ -1,0 +1,110 @@
+{
+ "runs": [
+  {
+   "path": "run 1 (120 FPS): Salty -> your PC",
+   "own_label": "run 1, your own shot",
+   "own_n": 405,
+   "own_median": 149.0,
+   "own_ci": [
+    147.1,
+    150.9
+   ],
+   "own_iqr": 20.8,
+   "remote_n": 467,
+   "remote_median": 328.8,
+   "remote_ci": [
+    326.1,
+    331.6
+   ],
+   "remote_iqr": 33.4,
+   "remote_p95": 366.0,
+   "remote_p99": 377.4,
+   "extra_median": 179.8,
+   "extra_ci": [
+    176.3,
+    183.2
+   ]
+  },
+  {
+   "path": "run 2 (120 FPS): Salty -> your PC",
+   "own_label": "run 2, your own shot",
+   "own_n": 166,
+   "own_median": 148.1,
+   "own_ci": [
+    145.1,
+    151.1
+   ],
+   "own_iqr": 21.9,
+   "remote_n": 200,
+   "remote_median": 332.3,
+   "remote_ci": [
+    328.8,
+    336.9
+   ],
+   "remote_iqr": 29.7,
+   "remote_p95": 366.4,
+   "remote_p99": 379.6,
+   "extra_median": 184.2,
+   "extra_ci": [
+    179.5,
+    189.8
+   ]
+  },
+  {
+   "path": "run 3 (60 FPS): you -> Salty's PC",
+   "own_label": "run 3, your own shot",
+   "own_n": 244,
+   "own_median": 153.0,
+   "own_ci": [
+    150.3,
+    155.7
+   ],
+   "own_iqr": 23.1,
+   "remote_n": 284,
+   "remote_median": 305.3,
+   "remote_ci": [
+    301.6,
+    310.1
+   ],
+   "remote_iqr": 34.2,
+   "remote_p95": 359.3,
+   "remote_p99": 398.4,
+   "extra_median": 152.3,
+   "extra_ci": [
+    147.7,
+    157.8
+   ]
+  },
+  {
+   "path": "run 3 (60 FPS): Salty -> your PC",
+   "own_label": "run 3, Salty's own shot",
+   "own_n": 133,
+   "own_median": 150.7,
+   "own_ci": [
+    148.1,
+    153.6
+   ],
+   "own_iqr": 23.6,
+   "remote_n": 165,
+   "remote_median": 326.0,
+   "remote_ci": [
+    318.6,
+    332.3
+   ],
+   "remote_iqr": 34.3,
+   "remote_p95": 375.6,
+   "remote_p99": 399.3,
+   "extra_median": 175.3,
+   "extra_ci": [
+    167.6,
+    181.4
+   ]
+  }
+ ],
+ "median_of_run_remote_medians": 327.4,
+ "median_of_run_extra_medians": 177.6,
+ "range_extra": [
+  152.3,
+  184.2
+ ]
+}

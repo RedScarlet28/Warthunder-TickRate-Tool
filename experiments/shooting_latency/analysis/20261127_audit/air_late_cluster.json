@@ -1,0 +1,23 @@
+{
+ "early (<185 ms)": {
+  "n": 170,
+  "own_median_ms": 148.2,
+  "burst_130_175_vs_before_db_median": 20.2,
+  "share_with_burst_over_6db": 0.96,
+  "hold_median_ms": 66.0,
+  "remote_heard_share": 0.8
+ },
+ "late (>=185 ms)": {
+  "n": 79,
+  "own_median_ms": 220.8,
+  "burst_130_175_vs_before_db_median": 7.1,
+  "share_with_burst_over_6db": 0.54,
+  "hold_median_ms": 62.9,
+  "remote_heard_share": 0.73
+ },
+ "all heard": {
+  "n": 249,
+  "median": 153.6,
+  "iqr": 65.4
+ }
+}

@@ -1,12 +1,12 @@
 # War Thunder Netcode: Research Dossier
 
-Compiled 2026-11-13, updated 2026-11-16 with our own measurements (tagged **[MEASURED]**, details in `experiments/shooting_latency/analysis/20261113_findings/FINDINGS.md`). This file covers what Gaijin has officially said, what the community claims, and what Gaijin's open-source Dagor Engine code shows. Every claim is tagged:
+Compiled 2026-11-13, updated 2026-11-27 with our own measurements (tagged **[MEASURED]**, details in `experiments/shooting_latency/analysis/20261113_findings/FINDINGS.md`). This file covers what Gaijin has officially said, what the community claims, and what Gaijin's open-source Dagor Engine code shows. Every claim is tagged:
 
 - **[OFFICIAL]**: Gaijin wrote or said it.
 - **[SOURCE CODE]**: from Gaijin's public DagorEngine repository. Same engine family as War Thunder, but **not WT's own game code** (see §3).
 - **[COMMUNITY]**: players' claims, not verified.
 - **[INFERENCE]**: our own reasoning. The experiment has to test it.
-- **[MEASURED]**: what our two-PC recordings showed (13 and 16 Nov 2026).
+- **[MEASURED]**: what our two-PC recordings showed (13, 16 and 18 Nov 2026; re-checked 27 Nov).
 
 ---
 
@@ -56,7 +56,7 @@ Full text: `research/raw/anton_reddit_2017.md`. Original: <https://www.reddit.co
 **What it settles:**
 1. **"Net code in WT is extrapolation base. So, when you see enemy – it is extrapolated."** Enemies are shown in *predicted future* time from velocity, acceleration and so on. **No interpolation and no shot rewind (lag compensation) for hit checks.** Anton explicitly rejects CS/BF-style rewinding because it "favors BIGGER ping" (the 1000 ms door-peeker example).
 2. **"Tickrate is 48Hz"**, stated for the **bullet time-sampling rate**. Client and server step every projectile at the same fixed 48 Hz (20.83 ms), and shots are fired on that tick grid. On your PC the bullet is **linearly interpolated between 48 Hz positions** for rendering ("if you have 100 fps, each second frame bullet is in an average position"). Anton separately mentions a **"logical tick rate"**. He does not give its value.
-   **[MEASURED] 2026:** ground vehicles (tank MG) fire on a **24 Hz** step (41.67 ms), the same at 60 and 120 FPS, with server→client packets at ≈ 24.3 Hz. In planes the packets run at **≈ 48–49 Hz** and the own-shot sound shows no tick wait. So 48 Hz fits air; ground runs at half of it.
+   **[MEASURED] 2026:** in tanks (MG) the **shooter's client** fires on a **24 Hz** step (41.67 ms), the same at 60 and 120 FPS; server→client packets sit on a ≈ 24.3 Hz grid. With a plane the packet grid is **≈ 48.5–49 Hz** (also inside a ground battle) and the own-shot sound shows no tick wait. Anton's 48 Hz is the **ballistic step**, which we have not measured (Exp. J2), so these numbers neither confirm nor contradict it directly.
 3. The server **rewinds and re-applies *controls*** (yours and everyone's) and sends the corrected positions to all clients. That is input rewind for movement, not for shots.
 4. **Hit signals, precisely defined:**
    - **Small spark = client-side hit only.** It may be a false positive.
@@ -69,8 +69,8 @@ Full text: `research/raw/anton_reddit_2017.md`. Original: <https://www.reddit.co
 9. The devblog link he gave (`devblog/current/898`) now redirects to an unrelated 2014 article. The intended article is the collision explainer (§1.1, news/4116).
 
 ### 1.5 Things Gaijin has never published [OFFICIAL – absence]
-- Whether the **"logical"/physics server tick** equals the 48 Hz ballistic sampling rate. **[MEASURED]:** not for ground vehicles (24 Hz); plausibly yes for air (48 Hz packets).
-- The server→client snapshot send rate, and whether it varies per object. **[MEASURED]:** ≈ 24.3 Hz in ground battles, ≈ 49 Hz in air; per-object variation not tested yet.
+- Whether the **"logical"/physics server tick** equals the 48 Hz ballistic sampling rate. **[MEASURED]:** not measured directly. The 24 Hz is a client fire tick; the server tick is only bounded at ≥ ~17 Hz. Packet grids: 24.3 Hz (tank), 48.5–49 Hz (plane).
+- The server→client snapshot send rate, and whether it varies per object. **[MEASURED]:** the rate follows your vehicle: ≈ 24.3 Hz grid in a tank, ≈ 48.5–49 Hz in a plane (air or ground battle); per-object variation not tested yet.
 - ~~Whether the server uses lag compensation for hits~~ → **answered: no, extrapolation model (§1.4)**.
 - ~~The ballistic integration timestep~~ → **answered: 48 Hz (§1.4)**.
 - Whether the "interpolation under X ms" hybrid for aircraft (§1.4 point 7) was ever implemented.
@@ -82,8 +82,8 @@ Full text: `research/raw/anton_reddit_2017.md`. Original: <https://www.reddit.co
 
 | Claim | Source | Notes |
 |---|---|---|
-| **48 Hz** tick rate | Anton 2017 Reddit post | Official (§1.4), stated for the bullet time-sampling rate. **[MEASURED]:** fits air (48 Hz packets); ground shots run on 24 Hz. |
-| **10 tick rate** servers | <https://www.reddit.com/r/Warthunder/comments/1g7kgi5/friendly_reminder_this_game_runs_on_10_tic_rate/> (`research/raw/reddit_10_tick_thread.md`) | The post is a "Drama"-flaired rant with **no method or data**. It contradicts the official 48 Hz. The 10–15 Hz server-replay sample rate (§1.2) is the likely source of the confusion. **[MEASURED]: 10 Hz ruled out** on the shot path, ground and air. |
+| **48 Hz** tick rate | Anton 2017 Reddit post | Official (§1.4), stated for the bullet time-sampling rate. **[MEASURED]:** not tested (it is the ballistic step, Exp. J2). Related: plane packets on a ≈ 48–49 Hz grid; tank client fire tick 24 Hz. |
+| **10 tick rate** servers | <https://www.reddit.com/r/Warthunder/comments/1g7kgi5/friendly_reminder_this_game_runs_on_10_tic_rate/> (`research/raw/reddit_10_tick_thread.md`) | The post is a "Drama"-flaired rant with **no method or data**. It contradicts the official 48 Hz. The 10–15 Hz server-replay sample rate (§1.2) is the likely source of the confusion. **[MEASURED]:** no 10 Hz in any client fire tick or packet grid. A 10 Hz *server* tick is not strictly excluded: the spread bound (≥ ~17 Hz) assumes a server tick wait reaches the remote delay. |
 | "Feels very not 40 anymore": turret snapping, tanks sliding at range, spectators not seeing stabilizers | WT forum, Jun 2026 (link above) | Fits distance-based update-rate reduction (§1.2). |
 | 30 Hz / "around 40 Hz" | pingpackettest.com | Explicitly "estimated", no source. Ignore. |
 | Enlisted runs at **15 Hz** | <https://community.gaijin.net/issues/p/enlisted/i/Y4UNm2kHcoHY> | Matches the Dagor `PHYS_DEFAULT_BOT_TICKRATE = 15` (§3). Possibly a bot or low-frequency entity rate. |
@@ -130,7 +130,7 @@ PHYS_MAX_INTERP_FROM_TIMESPEED_DELAY_SEC 1.5
 - Interpolation delay is 2–4 ticks, which is **67–133 ms at 30 Hz**.
 
 ### 3.4 What this means for WT [INFERENCE]
-- Gaijin's modern default (daNetGame) is **30 Hz** sim/net for players. **WT officially uses 48 Hz** for ballistics (§1.4), an older, flight-focused codebase with a different (extrapolation) model. **[MEASURED]:** air ≈ 48 Hz, ground 24 Hz. **10 Hz as a simulation rate is ruled out.** 10–15 Hz is the **server-replay sample rate** (official) and possibly the **update rate for distant or low-priority objects**. The open question is no longer "is it 10 Hz" but **how much prediction error extrapolation adds during manoeuvres, at real ping and update rates**.
+- Gaijin's modern default (daNetGame) is **30 Hz** sim/net for players. **WT officially uses 48 Hz** for ballistics (§1.4), an older, flight-focused codebase with a different (extrapolation) model. **[MEASURED]:** packet grids ≈ 48–49 Hz (plane) and 24.3 Hz (tank); tank client fire tick 24 Hz. No 10 Hz rate shows up anywhere in the client or the packets; the server tick itself still needs a server-originated event to measure (Exp. M). 10–15 Hz is the **server-replay sample rate** (official) and possibly the **update rate for distant or low-priority objects**. The open question is no longer "is it 10 Hz" but **how much prediction error extrapolation adds during manoeuvres, at real ping and update rates**.
 - At jet speeds, every tick or update interval matters:
 
 | Target speed | m per 1/10 s | m per 1/15 s | m per 1/30 s | m per 1/48 s | m per 1/60 s |
