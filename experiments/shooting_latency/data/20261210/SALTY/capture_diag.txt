@@ -1,0 +1,16 @@
+﻿time: 2026-12-10T21:43:33.2238748+01:00
+admin: False
+tshark: C:\Program Files\Wireshark\tshark.exe
+npcap service: Running
+npcap admin-only: False
+interface: \Device\NPF_{9BE49A99-8FA3-441D-AB5F-9B407573DAB0}
+problem: none
+tshark -D:
+  1. \Device\NPF_{9BE49A99-8FA3-441D-AB5F-9B407573DAB0} (Ethernet)
+  2. \Device\NPF_{37217669-42DA-4657-A55B-0D995D328250} (Tailscale)
+  3. \Device\NPF_{944A4A4E-7C20-48D3-AFA3-5665F74B7801} (Radmin VPN)
+  4. \Device\NPF_Loopback (Adapter for loopback traffic capture)
+  5. ciscodump (Cisco remote capture)
+  6. sshdump (SSH remote capture)
+  7. udpdump (UDP Listener remote capture)
+  8. wifidump (Wi-Fi remote capture)

@@ -1,0 +1,56 @@
+version:i=10
+time:r=1383.31
+damageRole:t="offender"
+offender:t="Salty_Dorito"
+victim:t="Bloody18"
+object:t="germ_ls_class"
+offenderObject:t="germ_ls_class"
+spawnerObject:t="germ_ls_class"
+projectileUid:i=402433
+weapon:t="gamedata/weapons/navalModels_weapons/15mm_mg151_1936_naval_user_cannon.blk"
+ammo:t="15mm_ger_universal"
+ammoType:t="ap_i_t"
+bulletSetNo:i=0
+ammoNo:i=0
+isBelt:b=yes
+supportGun:b=no
+lPos:p3=9.2359, 1.48895, -2.8851
+lDir:p3=-0.9281, -0.0433357, 0.3698
+pos:p3=2824.69, 1.16933, -3743.85
+dir:p3=0.115264, -0.00775019, -0.993305
+startVel:p2=850.042, -0.970176
+startAltitude:r=2.66
+speed:r=712.09
+travelDistance:r=401.86
+distance:r=401.86
+piercingShift:r=0
+justExplosion:b=no
+testProperties:b=no
+seed:i=-830066932
+shotDistance:r=373.97
+isSabot:b=no
+isSecond:b=no
+distFromLastHit:r=4689.91
+
+stability{
+  omega:r=0
+  rotationAngle:r=0
+  precessionAngle:r=0
+  stability:r=1
+  reduction:r=0
+}
+
+turretPos{
+  pos:p2=20.2281, 2.1119
+}
+
+parts{
+  size:i=41
+  part:ip3=0, 65535, 61440
+  part:ip3=1, 65535, 61440
+  part:ip3=3, 65535, 57344
+  part:ip3=9, 65535, 61440
+  part:ip3=10, 65535, 61440
+  disabled:i=31
+  disabled:i=32
+}

@@ -1,0 +1,16 @@
+{
+  "buffers": 61738,
+  "rate_nominal": 48000,
+  "rate_effective": 47994.872,
+  "drift_ppm": -106.83,
+  "delivery_gaps": 76,
+  "missing_time_s": 7.0,
+  "segments": 77,
+  "down_steps": 0,
+  "arrival_jitter_ms_p50": 4.764,
+  "arrival_jitter_ms_p99": 10.38,
+  "onsets_all": 792,
+  "burst_gap_ms": 0.0,
+  "onsets": 792,
+  "mixer_block": "not detected (too few onsets or no block locking)"
+}

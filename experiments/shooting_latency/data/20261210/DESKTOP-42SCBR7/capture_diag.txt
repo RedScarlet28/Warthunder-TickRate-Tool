@@ -1,0 +1,17 @@
+﻿time: 2026-12-10T21:44:52.4182326+01:00
+admin: False
+tshark: C:\Program Files\Wireshark\tshark.exe
+npcap service: Running
+npcap admin-only: False
+interface: \Device\NPF_{C191D46C-A6DC-4BFF-96C2-83E05911BF6B}
+problem: none
+tshark -D:
+  1. \Device\NPF_{110EE2BA-4D35-445E-9C81-BD469570822D} (Local Area Connection* 8)
+  2. \Device\NPF_{1A00B1B4-D180-4CAB-9124-A61B3CBAD80E} (Local Area Connection* 7)
+  3. \Device\NPF_{1DECA55B-9EA5-4426-94C8-0D21471F9903} (Local Area Connection* 6)
+  4. \Device\NPF_{085A2585-D103-45C4-94C5-9BA5FC768EA6} (Radmin VPN)
+  5. \Device\NPF_{BCD04F88-041E-4946-A16D-149459359547} (Ethernet 7)
+  6. \Device\NPF_{C191D46C-A6DC-4BFF-96C2-83E05911BF6B} (Ethernet 3)
+  7. \Device\NPF_{F632A704-AF8E-461A-B744-222B2F387333} (vEthernet (Default Switch))
+  8. \Device\NPF_Loopback (Adapter for loopback traffic capture)
+  9. etwdump (Event Tracing for Windows (ETW) reader)

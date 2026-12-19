@@ -1,0 +1,22 @@
+{
+ "Salty's boat shoots": {
+  "shots": 119,
+  "shots_followed_by_damage": 24,
+  "hit_rate": 0.2,
+  "shot_to_damage_ms_pct_10_50_90": [
+   447.0,
+   492.0,
+   506.0
+  ]
+ },
+ "yours boat shoots": {
+  "shots": 199,
+  "shots_followed_by_damage": 30,
+  "hit_rate": 0.15,
+  "shot_to_damage_ms_pct_10_50_90": [
+   408.0,
+   450.0,
+   467.0
+  ]
+ }
+}

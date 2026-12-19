@@ -22,6 +22,8 @@ Both are meant to go to a GitHub Release. As of 27 Nov 2026 no Release exists ye
 | `20261116_air/` | 16 Nov (14:53–15:04) | Salty shoots, both PCs record | planes, air custom battle | | sound-travel setting, ping, client version; packet capture on Salty's PC. **Canonical copy.** |
 | `20261116/` | 16 Nov | identical copy of `20261116_air/DESKTOP-42SCBR7` | | | (duplicate; keep `20261116_air/`) |
 | `20261118/` | 18 Nov (18:04–18:20) | you in a plane vs Salty in an Ostwind, both PCs record | plane + SPAA, ground RB custom battle | | Salty's fire key (not logged), packet capture on Salty's PC, ping, sound-travel setting, client version |
+| `20261127/` | 27 Nov (10:22–10:27) | ships 7.09 km apart, both fire next to each other (near misses, no hits), both PCs record (Exp. M, first run) | 128 mm naval guns, naval custom battle | | ping, client version, sound-travel setting; packet capture on Salty's PC; video |
+| `20261210/` | 10 Dec (21:43–21:52) | boats ~0.4 km apart shooting each other, both PCs record, **packet capture on both PCs**, video on both | small boats, naval custom battle | 120 FPS, ping 36/33 ms, PL 0 %, sound travel off (inferred) | **Salty's game audio** (recorder and ShadowPlay both on his monitor's HDMI output); boats/guns and hits not written down |
 
 **Other data:**
 - `data/session_20261113_02/` (repo root) holds the 16 Nov passive captures and telemetry, despite the folder name. It includes a 149 s packet capture with the "A8 custom 2 players" marker, which has not been analysed yet.

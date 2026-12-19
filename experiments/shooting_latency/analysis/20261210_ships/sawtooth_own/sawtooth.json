@@ -1,0 +1,28 @@
+[
+ {
+  "label": "your own naval gun (10 Dec)",
+  "n": 168,
+  "delay_pct_5_25_50_75_95": [
+   126.1,
+   142.6,
+   156.2,
+   173.1,
+   198.2
+  ],
+  "IQR_raw_ms": 30.5,
+  "best_wait_freq_hz": 53.186,
+  "IQR_after_removing_best_wait": 25.1,
+  "IQR_after_removing_24Hz_wait": 27.6,
+  "onset_Z": {
+   "10": 0.0,
+   "15": 1.4,
+   "20": 1.5,
+   "24": 2.8,
+   "30": 0.2,
+   "46.875": 46.1,
+   "48": 1.6,
+   "60": 1.1
+  },
+  "press_Z_at_24": 0.6
+ }
+]

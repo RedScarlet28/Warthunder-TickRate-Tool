@@ -20,7 +20,14 @@ while ((Get-Date) -lt $deadline) {
 foreach ($name in "audio", "inputs", "clock", "tshark") {
   $id = $p.$name
   if (-not $id) { continue }
-  if (Get-Process -Id $id -ErrorAction SilentlyContinue) { Stop-Process -Id $id -Force; Write-Host "force-stopped $name (pid $id)" -ForegroundColor Yellow }
+  if (Get-Process -Id $id -ErrorAction SilentlyContinue) {
+    try { Stop-Process -Id $id -Force -ErrorAction Stop; Write-Host "force-stopped $name (pid $id)" -ForegroundColor Yellow }
+    catch {
+      # tshark started as administrator can only be stopped as administrator (one Windows prompt)
+      try { Start-Process taskkill -Verb RunAs -Wait -WindowStyle Hidden -ArgumentList @("/PID", $id, "/F"); Write-Host "stopped $name as administrator (pid $id)" -ForegroundColor Yellow }
+      catch { Write-Host "could not stop $name (pid $id) - close its window by hand" -ForegroundColor Red }
+    }
+  }
   else { Write-Host "stopped $name cleanly (pid $id)" }
 }
 Remove-Item (Join-Path $out "STOP") -ErrorAction SilentlyContinue

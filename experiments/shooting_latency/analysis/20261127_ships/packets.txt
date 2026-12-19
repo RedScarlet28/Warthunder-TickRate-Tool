@@ -1,0 +1,12 @@
+
+server -> you: 10442 packets, 29.4 /s, median size 60 B
+  most common gaps (ms): [(40.25, 2699), (40.75, 1934), (39.75, 932), (10.25, 619), (41.25, 537)]
+  per-120 s window: best grid f (Hz) = [24.25 24.24]
+  Z at best = [1335  874]  (N per window ~ 3526 )
+  share within +-3 ms of that grid = [0.39 0.3 ]
+
+you -> server: 13726 packets, 38.6 /s, median size 71 B
+  most common gaps (ms): [(40.25, 3434), (10.25, 2559), (20.25, 1592), (30.25, 1484), (9.75, 1070)]
+  per-120 s window: best grid f (Hz) = [24. 24.]
+  Z at best = [959 970]  (N per window ~ 4634 )
+  share within +-3 ms of that grid = [0.35 0.36]

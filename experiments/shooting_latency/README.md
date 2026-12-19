@@ -38,17 +38,17 @@ It detected 250 of 250 shots with no doubles. The audio mixer block was found au
 - Your PC: `START_my_pc_client.bat`
 - When you're done, on both PCs: `STOP_recording.bat`
 
-The window stays open so you can read any errors. The capture interface is picked automatically. The manual commands below do the same thing.
+The window stays open so you can read any errors. The packet capture starts by itself: the script finds Wireshark's tshark and the adapter that carries internet traffic. tshark needs the **Npcap** capture driver. Installing Wireshark with winget does *not* install Npcap; get it from https://npcap.com/#download with the default options (leave 'Restrict Npcap driver's access to Administrators only' unticked). If Npcap was installed admin-only, the script restarts itself as administrator; click Yes. Check the summary at the end: it must show `[OK ] tshark` and `[OK ] capture file`. A red `NO PACKET CAPTURE` line says why, and `capture_diag.txt` in the output folder lists what the script found. The manual commands below do the same thing; `-Interface` only overrides the automatic choice.
 
 **Salty's PC** (in `experiments\shooting_latency`):
 ```powershell
-.\start_shooting.ps1 -Role reference -Interface <n>
+.\start_shooting.ps1 -Role reference
 ```
 It prints Salty's IP address, which should be 192.168.1.225.
 
 **Your PC:**
 ```powershell
-.\start_shooting.ps1 -Role client -Interface 4
+.\start_shooting.ps1 -Role client
 ```
 Salty's IP (**192.168.1.225**) is the default for `-RefIp`. If it ever changes, pass `-RefIp <new IP>`.
 The clock window should show `offset … min RTT …` updating every 5 s. On a LAN, min RTT should be well under 1 ms.
@@ -92,16 +92,16 @@ If the fire key is on the keyboard, start the logger with `-Keys space` (or your
 - **Packet layer**: press → next upstream packet (client send cadence), and last downstream packet → sound (how quickly the observer's client turns a packet into sound).
 
 ## Auto-fire (optional, private custom battles only)
-`START_autofire.bat` (or `python auto_fire.py --key k`) fires for you, so the timing is cleaner than human taps.
-- **Setup:** in War Thunder, bind the machine gun to **K**. Start the recorders first.
+`START_autofire.bat` (or `python auto_fire.py`) fires for you, so the timing is cleaner than human taps.
+- **Setup:** nothing to bind: it clicks the **left mouse button**. Start the recorders and War Thunder first. `--key k` presses K instead (then bind the gun to K).
 - **Controls:**
-  - **Ctrl+Shift+F8**: start/pause. A high beep means firing, a low beep means paused.
+  - **F8**: start/pause. A high beep means firing, a low beep means paused. The game never sees F8.
   - **Ctrl+Shift+F9**: quit.
-  - The hotkeys work while the game has focus.
-- **Gaps:** random 1.0–2.0 s, held 50 ms, stops after 300 presses. Deliberately not a fixed 1.5 s: that is exactly 36 ticks of 24 Hz, so every shot would land at the same point of the cycle and the tick would become invisible.
-- **Safety:** it only presses while the War Thunder window is active.
+  - Change them with `--toggle ctrl+f7` / `--quit ...`.
+- **Gaps:** random 1.0–2.0 s, held 50 ms, stops after 300 presses (`--min`, `--max-gap`, `--hold-ms`, `--max`). Deliberately not a fixed 1.5 s: that is exactly 36 ticks of 24 Hz, so every shot would land at the same point of the cycle and the tick would become invisible.
+- **Administrator:** if War Thunder runs as administrator, Windows silently drops clicks sent by a normal program. The script checks this at start and restarts itself as administrator (UAC prompt). That was the likely reason it "did nothing".
+- **Safety:** it only clicks while War Thunder (`aces.exe`) is the active window, and prints a line when it is waiting for that. `--any-window` turns the check off.
 - **Log:** every press goes to `inputs_autofire_<pc>_<time>.jsonl` next to the other recordings. Analyze with `--shooter-inputs <that file> --fire-button autofire`.
-- **Instead of a key:** `--mouse` clicks the left mouse button.
 - **Risk:** this injects input, so Gaijin's macro rules apply. Use it only in private custom battles with your own accounts, at your own risk.
 
 ## Record to a LOCAL folder

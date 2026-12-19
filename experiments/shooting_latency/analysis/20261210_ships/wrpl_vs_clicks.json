@@ -1,0 +1,17 @@
+{
+ "Salty (own shot, local)": {
+  "clicks": 138,
+  "matched": 68,
+  "peak_ms": -635.0,
+  "median_ms": -630.3993463516235,
+  "iqr_ms": 22.609233856201172
+ },
+ "you (remote shot)": {
+  "clicks": 183,
+  "matched": 132,
+  "peak_ms": -635.0,
+  "median_ms": -636.0905170440674,
+  "iqr_ms": 30.751049518585205
+ },
+ "remote_minus_local_ms": -5.691170692443848
+}

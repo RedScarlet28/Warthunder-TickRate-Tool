@@ -1,0 +1,202 @@
+{
+ "you_down": {
+  "4000": {
+   "count": 10184,
+   "per_s": 21.6,
+   "median_len": 34.0,
+   "gap_median_ms": 40.4,
+   "after_your_clicks": {
+    "peak_bin_ms": 350,
+    "peak_extra_per_click": 0.144,
+    "total_extra_0_1s": -0.17
+   },
+   "after_salty_clicks": {
+    "peak_bin_ms": 900,
+    "peak_extra_per_click": 0.142,
+    "total_extra_0_1s": -0.27
+   }
+  },
+  "c000": {
+   "count": 3175,
+   "per_s": 6.73,
+   "median_len": 124.0,
+   "gap_median_ms": 80.9,
+   "after_your_clicks": {
+    "peak_bin_ms": 50,
+    "peak_extra_per_click": 0.491,
+    "total_extra_0_1s": 0.45
+   },
+   "after_salty_clicks": {
+    "peak_bin_ms": 50,
+    "peak_extra_per_click": 0.581,
+    "total_extra_0_1s": 0.46
+   }
+  },
+  "ffff": {
+   "count": 471,
+   "per_s": 1.0,
+   "median_len": 16.0,
+   "gap_median_ms": 1000.8,
+   "after_your_clicks": {
+    "peak_bin_ms": 700,
+    "peak_extra_per_click": 0.066,
+    "total_extra_0_1s": 0.03
+   },
+   "after_salty_clicks": {
+    "peak_bin_ms": 650,
+    "peak_extra_per_click": 0.033,
+    "total_extra_0_1s": -0.02
+   }
+  }
+ },
+ "you_up": {
+  "4000": {
+   "count": 18448,
+   "per_s": 39.13,
+   "median_len": 67.0,
+   "gap_median_ms": 30.0,
+   "after_your_clicks": {
+    "peak_bin_ms": 150,
+    "peak_extra_per_click": 0.781,
+    "total_extra_0_1s": 1.32
+   },
+   "after_salty_clicks": {
+    "peak_bin_ms": 50,
+    "peak_extra_per_click": 0.665,
+    "total_extra_0_1s": 0.82
+   }
+  },
+  "c000": {
+   "count": 871,
+   "per_s": 1.85,
+   "median_len": 20.0,
+   "gap_median_ms": 544.8,
+   "after_your_clicks": {
+    "peak_bin_ms": 350,
+    "peak_extra_per_click": 0.054,
+    "total_extra_0_1s": 0.01
+   },
+   "after_salty_clicks": {
+    "peak_bin_ms": 250,
+    "peak_extra_per_click": 0.034,
+    "total_extra_0_1s": 0.03
+   }
+  },
+  "ffff": {
+   "count": 471,
+   "per_s": 1.0,
+   "median_len": 16.0,
+   "gap_median_ms": 999.2,
+   "after_your_clicks": {
+    "peak_bin_ms": 0,
+    "peak_extra_per_click": 0.028,
+    "total_extra_0_1s": 0.02
+   },
+   "after_salty_clicks": {
+    "peak_bin_ms": 650,
+    "peak_extra_per_click": 0.035,
+    "total_extra_0_1s": -0.03
+   }
+  }
+ },
+ "salty_down": {
+  "4000": {
+   "count": 12516,
+   "per_s": 22.06,
+   "median_len": 34.0,
+   "gap_median_ms": 40.4,
+   "after_your_clicks": {
+    "peak_bin_ms": -100,
+    "peak_extra_per_click": 0.128,
+    "total_extra_0_1s": -0.55
+   },
+   "after_salty_clicks": {
+    "peak_bin_ms": 0,
+    "peak_extra_per_click": 0.24,
+    "total_extra_0_1s": 0.01
+   }
+  },
+  "c000": {
+   "count": 3489,
+   "per_s": 6.15,
+   "median_len": 126.0,
+   "gap_median_ms": 85.9,
+   "after_your_clicks": {
+    "peak_bin_ms": 50,
+    "peak_extra_per_click": 0.509,
+    "total_extra_0_1s": 0.42
+   },
+   "after_salty_clicks": {
+    "peak_bin_ms": 50,
+    "peak_extra_per_click": 0.534,
+    "total_extra_0_1s": 0.45
+   }
+  },
+  "ffff": {
+   "count": 566,
+   "per_s": 1.0,
+   "median_len": 16.0,
+   "gap_median_ms": 1002.2,
+   "after_your_clicks": {
+    "peak_bin_ms": 350,
+    "peak_extra_per_click": 0.046,
+    "total_extra_0_1s": -0.01
+   },
+   "after_salty_clicks": {
+    "peak_bin_ms": 400,
+    "peak_extra_per_click": 0.06,
+    "total_extra_0_1s": 0.01
+   }
+  }
+ },
+ "salty_up": {
+  "4001": {
+   "count": 21749,
+   "per_s": 38.33,
+   "median_len": 66.0,
+   "gap_median_ms": 30.1,
+   "after_your_clicks": {
+    "peak_bin_ms": 150,
+    "peak_extra_per_click": 0.737,
+    "total_extra_0_1s": 0.66
+   },
+   "after_salty_clicks": {
+    "peak_bin_ms": 150,
+    "peak_extra_per_click": 0.664,
+    "total_extra_0_1s": 1.28
+   }
+  },
+  "c001": {
+   "count": 1043,
+   "per_s": 1.84,
+   "median_len": 20.0,
+   "gap_median_ms": 547.9,
+   "after_your_clicks": {
+    "peak_bin_ms": 350,
+    "peak_extra_per_click": 0.039,
+    "total_extra_0_1s": -0.04
+   },
+   "after_salty_clicks": {
+    "peak_bin_ms": 850,
+    "peak_extra_per_click": 0.034,
+    "total_extra_0_1s": 0.06
+   }
+  },
+  "ffff": {
+   "count": 567,
+   "per_s": 1.0,
+   "median_len": 16.0,
+   "gap_median_ms": 1001.9,
+   "after_your_clicks": {
+    "peak_bin_ms": 450,
+    "peak_extra_per_click": 0.046,
+    "total_extra_0_1s": -0.01
+   },
+   "after_salty_clicks": {
+    "peak_bin_ms": 450,
+    "peak_extra_per_click": 0.033,
+    "total_extra_0_1s": 0.02
+   }
+  }
+ }
+}

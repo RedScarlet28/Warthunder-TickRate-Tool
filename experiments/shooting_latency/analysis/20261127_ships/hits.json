@@ -1,0 +1,142 @@
+{
+ "summary": {
+  "n_shots": 15,
+  "n_with_tone": 12,
+  "tone_minus_explosion_median_ms": 85.5,
+  "tone_minus_explosion_range_ms": [
+   -106,
+   320
+  ],
+  "tone_minus_explosion_iqr_ms": 146.5,
+  "click_to_salvo_median_ms": 143.0,
+  "click_to_salvo_iqr_ms": 24.0,
+  "click_to_explosion_s": [
+   12.021,
+   12.315,
+   12.447
+  ]
+ },
+ "shots": [
+  {
+   "shooter": "salty",
+   "t_rel": 33.84,
+   "click_to_salvo_ms": 131,
+   "click_to_target_explosion_s": 12.447,
+   "click_to_shooter_tone_s": 12.531,
+   "tone_minus_explosion_ms": 84
+  },
+  {
+   "shooter": "salty",
+   "t_rel": 60.2,
+   "click_to_salvo_ms": 144,
+   "click_to_target_explosion_s": 12.218,
+   "click_to_shooter_tone_s": 12.367,
+   "tone_minus_explosion_ms": 149
+  },
+  {
+   "shooter": "me",
+   "t_rel": 81.68,
+   "click_to_salvo_ms": 128,
+   "click_to_target_explosion_s": 12.373,
+   "click_to_shooter_tone_s": 12.372,
+   "tone_minus_explosion_ms": -2
+  },
+  {
+   "shooter": "me",
+   "t_rel": 97.6,
+   "click_to_salvo_ms": 131,
+   "click_to_target_explosion_s": 12.264,
+   "click_to_shooter_tone_s": 12.351,
+   "tone_minus_explosion_ms": 87
+  },
+  {
+   "shooter": "me",
+   "t_rel": 111.3,
+   "click_to_salvo_ms": 143,
+   "click_to_target_explosion_s": 12.227,
+   "click_to_shooter_tone_s": 12.366,
+   "tone_minus_explosion_ms": 139
+  },
+  {
+   "shooter": "me",
+   "t_rel": 126.92,
+   "click_to_salvo_ms": 140,
+   "click_to_target_explosion_s": 12.021,
+   "click_to_shooter_tone_s": 12.34,
+   "tone_minus_explosion_ms": 320
+  },
+  {
+   "shooter": "me",
+   "t_rel": 140.56,
+   "click_to_salvo_ms": 170,
+   "click_to_target_explosion_s": 12.144,
+   "click_to_shooter_tone_s": 12.345,
+   "tone_minus_explosion_ms": 201
+  },
+  {
+   "shooter": "me",
+   "t_rel": 153.83,
+   "click_to_salvo_ms": 156,
+   "click_to_target_explosion_s": 12.324,
+   "click_to_shooter_tone_s": 12.316,
+   "tone_minus_explosion_ms": -8
+  },
+  {
+   "shooter": "salty",
+   "t_rel": 171.33,
+   "click_to_salvo_ms": 137,
+   "click_to_target_explosion_s": 12.33,
+   "click_to_shooter_tone_s": null,
+   "tone_minus_explosion_ms": null
+  },
+  {
+   "shooter": "salty",
+   "t_rel": 203.87,
+   "click_to_salvo_ms": 154,
+   "click_to_target_explosion_s": 12.193,
+   "click_to_shooter_tone_s": 12.327,
+   "tone_minus_explosion_ms": 134
+  },
+  {
+   "shooter": "salty",
+   "t_rel": 218.76,
+   "click_to_salvo_ms": 105,
+   "click_to_target_explosion_s": 12.315,
+   "click_to_shooter_tone_s": 12.265,
+   "tone_minus_explosion_ms": -50
+  },
+  {
+   "shooter": "salty",
+   "t_rel": 247.78,
+   "click_to_salvo_ms": 146,
+   "click_to_target_explosion_s": 12.374,
+   "click_to_shooter_tone_s": 12.267,
+   "tone_minus_explosion_ms": -106
+  },
+  {
+   "shooter": "me",
+   "t_rel": 255.2,
+   "click_to_salvo_ms": 159,
+   "click_to_target_explosion_s": 12.316,
+   "click_to_shooter_tone_s": null,
+   "tone_minus_explosion_ms": null
+  },
+  {
+   "shooter": "salty",
+   "t_rel": 265.48,
+   "click_to_salvo_ms": 179,
+   "click_to_target_explosion_s": 12.214,
+   "click_to_shooter_tone_s": 12.21,
+   "tone_minus_explosion_ms": -4
+  },
+  {
+   "shooter": "me",
+   "t_rel": 285.58,
+   "click_to_salvo_ms": 78,
+   "click_to_target_explosion_s": 12.375,
+   "click_to_shooter_tone_s": null,
+   "tone_minus_explosion_ms": null
+  }
+ ],
+ "note": "No shell hit a ship (near misses aimed next to the target). \"target_explosion\" = the splash on the target PC; \"shooter_tone\" = the same splash as played on the shooter PC (distant, tonal). tone_minus_explosion = shooter splash - target splash."
+}
